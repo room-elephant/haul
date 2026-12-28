@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { badge, readAll, total } from './lib.mjs';
 import { page } from './page.mjs';
@@ -5,7 +6,7 @@ import { page } from './page.mjs';
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
 
 const projects = await json('projects.json');
-const history = await json('history.json');
+const history = existsSync('history.json') ? await json('history.json') : {};
 const { counts, errors } = await readAll(projects, Object.values(history).at(-1) ?? {});
 
 // One line per day, with the last counts read that day.

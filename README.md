@@ -6,7 +6,7 @@ Badges with the total image pulls of each project, adding up Docker Hub and the 
 
 ## How it works
 
-Every 6 hours, a GitHub Action reads the counts, saves them by day in [`history.json`](history.json) and publishes one
+Every 6 hours, a GitHub Action reads the counts, saves them by day in the `history` branch and publishes one
 [Shields.io](https://shields.io) badge per project on GitHub Pages, at `https://haul.roomelephant.com/<project>.svg`.
 [haul.roomelephant.com](https://haul.roomelephant.com) lists them, with the count of each registry, a graph over time and the code to copy.
 
@@ -32,8 +32,7 @@ already has the badge needs the new code.
 
 1. Choose **Use this template** on GitHub and create a public repository.
 2. In **Settings → Pages**, choose **GitHub Actions** as the source.
-3. Replace the projects in [`projects.json`](projects.json) with yours, and the content of
-   [`history.json`](history.json) with `{}`. The push publishes the badges.
+3. Replace the projects in [`projects.json`](projects.json) with yours. The push publishes the badges.
 4. Open `https://<you>.github.io/<repository>/` and copy the code of each badge.
 
 A copy doesn't get later changes to this repository.
@@ -42,7 +41,8 @@ A copy doesn't get later changes to this repository.
 
 ```bash
 node --test
-node update.mjs # Writes history.json and the badges and page in site/.
+git show origin/history:history.json > history.json # Optional: to start from the saved history.
+node update.mjs # Writes history.json, and the badges and page in site/.
 ```
 
 ## License

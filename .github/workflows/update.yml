@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # To save the counts.
+  contents: write # To save the history.
   pages: write
   id-token: write
 
@@ -29,18 +29,29 @@ jobs:
         with:
           node-version: 24
       - run: node --test
+      - name: Get the history
+        run: |
+          # The first run has no history branch yet.
+          branch=$(git ls-remote origin refs/heads/history)
+          if [ -n "$branch" ]; then
+            git fetch --depth 1 origin +refs/heads/history:refs/remotes/origin/history
+            git show origin/history:history.json > history.json
+          fi
       - id: pages
         uses: actions/configure-pages@v6
       - run: node update.mjs
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
-      - name: Save the counts
+      - name: Save the history
         run: |
-          git diff --quiet history.json && exit 0
+          blob=$(git hash-object -w history.json)
+          tree=$(printf '100644 blob %s\thistory.json\n' "$blob" | git mktree)
+          parent=$(git rev-parse --quiet --verify origin/history || true)
+          if [ -n "$parent" ] && [ "$tree" = "$(git rev-parse "$parent^{tree}")" ]; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update the counts' history.json
-          git push
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m 'Update the counts')
+          git push origin "$commit:refs/heads/history"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
