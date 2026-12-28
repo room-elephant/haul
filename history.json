@@ -27,5 +27,6 @@
   "2026-12-24": {"elephlink":{"ghcr":29},"pluck":{"ghcr":105},"porthole":{"ghcr":2476}},
   "2026-12-25": {"elephlink":{"ghcr":29},"pluck":{"ghcr":105},"porthole":{"ghcr":2484}},
   "2026-12-26": {"elephlink":{"ghcr":29},"pluck":{"ghcr":105},"porthole":{"ghcr":2496}},
-  "2026-12-27": {"elephlink":{"ghcr":29},"pluck":{"ghcr":107},"porthole":{"ghcr":2496}}
+  "2026-12-27": {"elephlink":{"ghcr":29},"pluck":{"ghcr":107},"porthole":{"ghcr":2496}},
+  "2026-12-28": {"elephlink":{"dockerHub":1054,"ghcr":29},"pluck":{"dockerHub":1008,"ghcr":107},"porthole":{"ghcr":2496}}
 }
