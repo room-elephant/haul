@@ -17,11 +17,14 @@ await writeFile('history.json', `{\n${days.join(',\n')}\n}\n`);
 
 await cp('public', 'site', { recursive: true });
 for (const [project, sources] of Object.entries(counts)) {
-	await writeFile(`site/${project}.svg`, await badge(sources));
+	const custom = projects[project].badge;
+	const { svg, hasLogo } = await badge(sources, custom);
+	await writeFile(`site/${project}.svg`, svg);
+	if (custom?.logo && !hasLogo) errors.push(`${project}: Shields.io has no logo "${custom.logo}". Is it a name from simpleicons.org?`);
 	console.log(project, total(sources), sources);
 }
 await writeFile('site/index.html', page(projects, history, { baseUrl: process.env.BASE_URL ?? '.', isCopy: process.env.IS_COPY === 'true' }));
 
-// The badges are still published with the last counts. The workflow fails at the end, so that somebody looks.
+// The badges are still published, with the last counts or without the logo. The workflow fails at the end, so that somebody looks.
 for (const error of errors) console.log(`::error::${error}`);
 if (errors.length) await writeFile('stale', '');

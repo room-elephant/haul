@@ -49,10 +49,34 @@ The key names the badge: `pluck` becomes `pluck.svg`.
 | `dockerHub` | This, `ghcr` or both      | The image on Docker Hub, as `<owner>/<image>`.                              |
 | `ghcr`      | This, `dockerHub` or both | The address of the package's page on GitHub, without `https://github.com/`. |
 | `link`      | No                        | Where a click on the badge goes. Without it, the badge is just an image.    |
+| `badge`     | No                        | [How the badge looks](#change-the-badge).                                   |
 
 The last field has no comma after it. Haul checks the file before anything else, and lists what is wrong in the summary of the run.
 
 `link` only changes the code to copy, so a README that already has the badge needs the new code.
+
+### Change the badge
+
+Add `badge` to a project to change how its badge looks:
+
+```json
+"badge": {
+  "color": "orange",
+  "style": "flat-square",
+  "label": "downloads"
+}
+```
+
+| Option       | What it changes                                                                                       | Without it                  |
+|--------------|-------------------------------------------------------------------------------------------------------|-----------------------------|
+| `color`      | The right side: a hex code, or a [Shields.io](https://shields.io/badges) color name such as `orange`. | `blue`                      |
+| `labelColor` | The left side, as in `color`.                                                                         | Dark gray                   |
+| `label`      | The text.                                                                                             | Such as `docker/ghcr pulls` |
+| `style`      | `flat`, `flat-square`, `plastic`, `for-the-badge` or `social`.                                        | `flat`                      |
+| `logo`       | A name from [Simple Icons](https://simpleicons.org), or `""` for no logo.                             | `docker` or `github`        |
+| `logoColor`  | The logo, as in `color`.                                                                              | The logo's own color        |
+
+The address of the badge stays the same, so READMEs that already have it don't need new code.
 
 ## What it counts
 

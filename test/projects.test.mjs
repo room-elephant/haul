@@ -31,3 +31,11 @@ test('lists everything that is wrong', () => {
 		assert.ok(found.some((message) => message.startsWith(text)), text);
 	assert.equal(found.length, 6);
 });
+
+test('checks the options of the badge', () => {
+	const badge = (options) => messages({ a: { name: 'A', dockerHub: 'me/a', badge: options } });
+	assert.deepEqual(badge({ color: 'orange', labelColor: '#222', label: 'downloads', style: 'flat-square', logo: '', logoColor: 'ffffff' }), []);
+	assert.deepEqual(badge({}), []);
+	for (const wrong of ['orange', null, { colour: 'red' }, { color: 'organge' }, { color: '12345' }, { style: 'square' }, { label: 1 }, { logo: 'a b' }])
+		assert.equal(badge(wrong).length, 1, JSON.stringify(wrong));
+});
