@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chart, series, ticks } from './chart.mjs';
+import { chart, series, ticks } from '../src/chart.mjs';
 
 test('starts each source on its first day', () => {
 	const history = { '2026-01-01': { a: { ghcr: 1 } }, '2026-01-02': { a: { dockerHub: 9, ghcr: 2 } } };

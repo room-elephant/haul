@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { badge, readAll, total } from './lib.mjs';
+import { badge } from './badge.mjs';
+import { readAll, total } from './counts.mjs';
 import { page } from './page.mjs';
 
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'));

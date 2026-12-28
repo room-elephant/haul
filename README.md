@@ -11,7 +11,7 @@ Every 6 hours, a GitHub Action reads the counts, saves them by day in the `histo
 [haul.roomelephant.com](https://haul.roomelephant.com) lists them, with the count of each registry, a graph over time and the code to copy.
 
 If a count can't be read, the badge keeps the last one and the Action fails. GitHub has no API for its pull count, so it is
-read from the package's page. If that keeps failing, the page has probably changed: fix `ghcr` in [`lib.mjs`](lib.mjs).
+read from the package's page. If that keeps failing, the page has probably changed: fix `ghcr` in [`src/counts.mjs`](src/counts.mjs).
 
 ## Add a project
 
@@ -42,7 +42,7 @@ A copy doesn't get later changes to this repository.
 ```bash
 node --test
 git show origin/history:history.json > history.json # Optional: to start from the saved history.
-node update.mjs # Writes history.json, and the badges and page in site/.
+node src/update.mjs # Writes history.json, and the badges and page in site/.
 ```
 
 ## License

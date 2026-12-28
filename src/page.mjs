@@ -1,5 +1,5 @@
 import { chart } from './chart.mjs';
-import { registries, total } from './lib.mjs';
+import { registries, total } from './counts.mjs';
 
 const escape = (text) =>
 	text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);

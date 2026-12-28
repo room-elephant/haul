@@ -39,7 +39,7 @@ jobs:
           fi
       - id: pages
         uses: actions/configure-pages@v6
-      - run: node update.mjs
+      - run: node src/update.mjs
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
       - name: Save the history

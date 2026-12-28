@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readAll } from './lib.mjs';
-import { page, snippet } from './page.mjs';
+import { readAll } from '../src/counts.mjs';
+import { page, snippet } from '../src/page.mjs';
 
 test('links the badge only when the project has a link', () => {
 	assert.equal(snippet('a', undefined, 'https://x.io'), '![Docker pulls](https://x.io/a.svg)');
