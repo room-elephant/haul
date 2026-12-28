@@ -1,10 +1,5 @@
 import { chart } from './chart.mjs';
-import { total } from './lib.mjs';
-
-const registries = {
-	dockerHub: { name: 'Docker Hub', url: (path) => `https://hub.docker.com/r/${path}` },
-	ghcr: { name: 'ghcr.io', url: (path) => `https://github.com/${path}` },
-};
+import { registries, total } from './lib.mjs';
 
 const escape = (text) =>
 	text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
@@ -21,8 +16,8 @@ export function snippet(project, link, baseUrl) {
 export function page(projects, history, baseUrl) {
 	const sections = Object.entries(Object.values(history).at(-1)).map(([project, sources]) => {
 		const rows = Object.entries(sources).map(([source, count]) => {
-			const { name, url } = registries[source];
-			return `<li class="${source}"><a href="${escape(url(projects[project][source]))}">${name}</a> <span>${number(count)}</span></li>`;
+			const { name, page } = registries[source];
+			return `<li class="${source}"><a href="${escape(page(projects[project][source]))}">${name}</a> <span>${number(count)}</span></li>`;
 		});
 		return `<section>
 	<h2>${escape(project)} <img src="${escape(project)}.svg" alt="${number(total(sources))} Docker pulls" height="20"></h2>

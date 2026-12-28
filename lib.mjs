@@ -1,10 +1,14 @@
-const sources = {
+export const registries = {
 	dockerHub: {
+		name: 'Docker Hub',
+		page: (path) => `https://hub.docker.com/r/${path}`,
 		url: (path) => `https://hub.docker.com/v2/repositories/${path}/`,
 		parse: (body) => JSON.parse(body).pull_count,
 	},
 	// GitHub has no API for this number, so it is read from the package's page.
 	ghcr: {
+		name: 'ghcr.io',
+		page: (path) => `https://github.com/${path}`,
 		url: (path) => `https://github.com/${path}`,
 		parse: (body) =>
 			Number(body.match(/Total downloads<\/span>\s*<h3 title="([\d,]+)"/)?.[1].replaceAll(',', '')),
@@ -12,7 +16,7 @@ const sources = {
 };
 
 export function parseCount(source, body) {
-	const count = sources[source].parse(body);
+	const count = registries[source].parse(body);
 	if (!Number.isInteger(count)) throw new Error('no count in the response');
 	return count;
 }
@@ -20,7 +24,7 @@ export function parseCount(source, body) {
 export async function readCount(source, path, { attempts = 4, delay = 5000 } = {}) {
 	for (let attempt = 1; ; attempt++) {
 		try {
-			return parseCount(source, await download(sources[source].url(path)));
+			return parseCount(source, await download(registries[source].url(path)));
 		} catch (error) {
 			if (attempt === attempts) throw error;
 			await new Promise((resolve) => setTimeout(resolve, delay * attempt));
@@ -54,9 +58,14 @@ export const total = (counts) => Object.values(counts).reduce((sum, count) => su
 export const short = (count) =>
 	new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count).replace('K', 'k');
 
-export async function badge(count) {
-	const svg = await download(`https://img.shields.io/badge/docker_pulls-${short(count)}-blue?logo=docker`);
-	if (!svg.startsWith('<svg') || !svg.includes(short(count))) throw new Error('Shields.io did not return the badge');
+/** The registries of a project, such as "docker hub / ghcr.io pulls". */
+export const label = (counts) =>
+	`${Object.keys(counts).map((source) => registries[source].name.toLowerCase()).join(' / ')} pulls`;
+
+export async function badge(counts) {
+	const count = short(total(counts));
+	const svg = await download(`https://img.shields.io/badge/${encodeURIComponent(label(counts))}-${count}-blue?logo=docker`);
+	if (!svg.startsWith('<svg') || !svg.includes(label(counts)) || !svg.includes(count)) throw new Error('Shields.io did not return the badge');
 	return svg;
 }
 

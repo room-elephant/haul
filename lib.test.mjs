@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseCount, readAll, short, total } from './lib.mjs';
+import { label, parseCount, readAll, short, total } from './lib.mjs';
 
 test('reads the count of each source', () => {
 	assert.equal(parseCount('dockerHub', '{"pull_count":1054}'), 1054);
@@ -26,4 +26,9 @@ test('keeps the last count of a source that fails', async () => {
 test('adds and shortens the counts', () => {
 	assert.equal(total({ dockerHub: 1054, ghcr: 29 }), 1083);
 	assert.deepEqual([999, 1008, 1083, 2496, 1_200_000].map(short), ['999', '1k', '1.1k', '2.5k', '1.2M']);
+});
+
+test('names the registries of a project', () => {
+	assert.equal(label({ dockerHub: 1, ghcr: 2 }), 'docker hub / ghcr.io pulls');
+	assert.equal(label({ ghcr: 2 }), 'ghcr.io pulls');
 });

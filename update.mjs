@@ -15,7 +15,7 @@ await writeFile('history.json', `{\n${days.join(',\n')}\n}\n`);
 
 await mkdir('site', { recursive: true });
 for (const [project, sources] of Object.entries(counts)) {
-	await writeFile(`site/${project}.svg`, await badge(total(sources)));
+	await writeFile(`site/${project}.svg`, await badge(sources));
 	console.log(project, total(sources), sources);
 }
 await writeFile('site/index.html', page(projects, history, process.env.BASE_URL ?? '.'));
