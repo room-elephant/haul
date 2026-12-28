@@ -29,6 +29,6 @@ test('adds and shortens the counts', () => {
 });
 
 test('names the registries of a project', () => {
-	assert.equal(label({ dockerHub: 1, ghcr: 2 }), 'docker hub / ghcr.io pulls');
-	assert.equal(label({ ghcr: 2 }), 'ghcr.io pulls');
+	assert.equal(label({ dockerHub: 1, ghcr: 2 }), 'docker/ghcr pulls');
+	assert.equal(label({ ghcr: 2 }), 'ghcr pulls');
 });

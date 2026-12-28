@@ -1,6 +1,7 @@
 export const registries = {
 	dockerHub: {
 		name: 'Docker Hub',
+		label: 'docker',
 		page: (path) => `https://hub.docker.com/r/${path}`,
 		url: (path) => `https://hub.docker.com/v2/repositories/${path}/`,
 		parse: (body) => JSON.parse(body).pull_count,
@@ -8,6 +9,7 @@ export const registries = {
 	// GitHub has no API for this number, so it is read from the package's page.
 	ghcr: {
 		name: 'ghcr.io',
+		label: 'ghcr',
 		page: (path) => `https://github.com/${path}`,
 		url: (path) => `https://github.com/${path}`,
 		parse: (body) =>
@@ -58,9 +60,9 @@ export const total = (counts) => Object.values(counts).reduce((sum, count) => su
 export const short = (count) =>
 	new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count).replace('K', 'k');
 
-/** The registries of a project, such as "docker hub / ghcr.io pulls". */
+/** The registries of a project, such as "docker/ghcr pulls". */
 export const label = (counts) =>
-	`${Object.keys(counts).map((source) => registries[source].name.toLowerCase()).join(' / ')} pulls`;
+	`${Object.keys(counts).map((source) => registries[source].label).join('/')} pulls`;
 
 export async function badge(counts) {
 	const count = short(total(counts));
