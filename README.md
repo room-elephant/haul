@@ -1,51 +1,74 @@
 # Haul
 
-Badges with the total image pulls of each project, adding up Docker Hub and the GitHub Container Registry.
+**All your Docker pulls in one badge.** Haul adds up the pulls from Docker Hub and the GitHub Container Registry (ghcr.io), and updates your README badge every 6 hours.
 
-![Porthole](https://haul.roomelephant.com/porthole.svg) ![Pluck](https://haul.roomelephant.com/pluck.svg) ![ElephLink](https://haul.roomelephant.com/elephlink.svg)
+[![Porthole](https://haul.roomelephant.com/porthole.svg)](https://roomelephant.com/projects/porthole/) [![Pluck](https://haul.roomelephant.com/pluck.svg)](https://roomelephant.com/projects/pluck/) [![ElephLink](https://haul.roomelephant.com/elephlink.svg)](https://roomelephant.com/projects/elephlink/)
 
-## How it works
+[Live demo](https://haul.roomelephant.com/) · [Project page](https://roomelephant.com/projects/haul/)
 
-Every 6 hours, a GitHub Action reads the counts, saves them by day in the `history` branch and publishes one
-[Shields.io](https://shields.io) badge per project on GitHub Pages, at `https://haul.roomelephant.com/<project>.svg`.
-[haul.roomelephant.com](https://haul.roomelephant.com) lists them, with the count of each registry, a graph over time and the code to copy.
+![The page you get, with the total pulls, the count on each registry, a graph over time and the badge of three projects](docs/screenshot.png)
 
-If a count can't be read, the badge keeps the last one, or leaves it out if it's new, and the Action fails at the end. GitHub has no API for its pull count, so it is
-read from the package's page. If that keeps failing, the page has probably changed: fix `ghcr` in [`src/counts.mjs`](src/counts.mjs).
+The graphs start on the day you set it up.
 
-## Add a project
+## Why Haul?
 
-Add it to [`projects.json`](projects.json), with its name, and its image on Docker Hub, its package page on GitHub, or both:
+- **ghcr.io has no badge.** GitHub shows how often an image was pulled, but has no API for it. Haul reads the number for you.
+- **Two registries, one number.** If you publish to both, a Docker Hub badge leaves out part of your pulls.
+- **No server.** It runs in your own repository, on GitHub Actions and GitHub Pages, which are free for public repositories.
+
+## Set it up
+
+1. [Create a repository from this template](https://github.com/new?template_owner=room-elephant&template_name=haul), and make it public.
+2. In **Settings → Pages**, under **Source**, change **Deploy from a branch** to **GitHub Actions**. It saves by itself.
+
+   The **Actions** tab already shows a failed run. That's expected: it started when you created the repository, before Pages was on. Open it and choose **Re-run jobs → Re-run all jobs**. If it fails again, wait a minute and retry. When it passes, your page is up, with the example projects.
+3. Replace the projects in [`projects.json`](projects.json) with [yours](#projectsjson) and commit. This starts a run that publishes your badges.
+4. Open `https://<you>.github.io/<repository>/` and copy the code of each badge.
+5. Replace this README with your own and, if you want, the icons in [`public/`](public).
+
+Your copy is independent: it doesn't update when Haul does. To get a later fix, copy the changed files from this repository, usually in `src/`.
+
+## projects.json
 
 ```json
-"porthole": {
-  "name": "Porthole",
-  "dockerHub": "roomelephant/porthole",
-  "ghcr": "room-elephant/porthole/pkgs/container/porthole",
-  "link": "https://roomelephant.com/projects/porthole/"
+{
+  "pluck": {
+    "name": "Pluck",
+    "dockerHub": "roomelephant/pluck",
+    "ghcr": "room-elephant/pluck/pkgs/container/pluck",
+    "link": "https://roomelephant.com/projects/pluck/"
+  }
 }
 ```
 
-`link` is where a click on the badge goes. Leave it out for just an image, and mind the comma: the last field has none. It
-only changes the code to copy, so a README that already has the badge needs the new code.
+The key names the badge: `pluck` becomes `pluck.svg`.
 
-The Action checks the file before anything else, and lists what is wrong in the summary of the run.
+| Field       | Required                  | What it is                                                                  |
+|-------------|---------------------------|-----------------------------------------------------------------------------|
+| `name`      | Yes                       | The name shown on the page.                                                 |
+| `dockerHub` | This, `ghcr` or both      | The image on Docker Hub, as `<owner>/<image>`.                              |
+| `ghcr`      | This, `dockerHub` or both | The address of the package's page on GitHub, without `https://github.com/`. |
+| `link`      | No                        | Where a click on the badge goes. Without it, the badge is just an image.    |
 
-## Use it for your own images
+The last field has no comma after it. Haul checks the file before anything else, and lists what is wrong in the summary of the run.
 
-1. Choose **Use this template** on GitHub and create a public repository.
-2. In **Settings → Pages**, under **Source**, change **Deploy from a branch** to **GitHub Actions**. It saves by itself.
+`link` only changes the code to copy, so a README that already has the badge needs the new code.
 
-   The **Actions** tab already shows a failed run. That's expected: it started when you created the repository, before Pages
-   was on. Open it and choose **Re-run jobs → Re-run all jobs**. If it fails again, wait a minute and retry. When it passes,
-   your page is up, with the example projects.
-3. Replace the projects in [`projects.json`](projects.json) with yours and commit. This starts a run that publishes your badges.
-4. Open `https://<you>.github.io/<repository>/` and copy the code of each badge.
-5. Replace the icons in [`public/`](public) with yours, if you want.
+## What it counts
 
-A copy doesn't get later changes to this repository.
+Every pull of every version since the image was first published. That includes updates and automated pulls, so it says how often the image was pulled, not how many people use it.
 
-## Try it locally
+## How it works
+
+Every 6 hours, a GitHub Action reads the counts, saves them by day in the `history` branch, and publishes the page and one [Shields.io](https://shields.io) badge per project on GitHub Pages.
+
+If a count can't be read, the badge keeps the last one, or leaves it out if it's new. Everything else is published, and the run fails at the end, so that you notice.
+
+If ghcr.io keeps failing, GitHub has probably changed the package's page. Fix `ghcr` in [`src/counts.mjs`](src/counts.mjs).
+
+## Run it locally
+
+You need Node.js 24. There is nothing to install.
 
 ```bash
 node src/check.mjs # Checks projects.json.

@@ -65,7 +65,7 @@ export function page(projects, history, { baseUrl, isCopy }) {
 		intro: isCopy ? '<h1 class="plain">Docker pulls</h1>' : intro,
 		credit: isCopy
 			? 'Made with <a href="https://roomelephant.com/projects/haul/">Haul</a>.'
-			: 'Haul is a tool by <a href="https://roomelephant.com/">Room Elephant</a>.',
+			: '<a href="https://roomelephant.com/projects/haul/">Haul</a> is a tool by <a href="https://roomelephant.com/">Room Elephant</a>.',
 		updated: `Updated ${day(date)}`,
 		projects: sections.join(''),
 	});
