@@ -1,6 +1,6 @@
 import { registries } from './counts.mjs';
 
-const fields = ['name', ...Object.keys(registries), 'link'];
+const fields = ['name', ...Object.keys(registries), 'link', 'badge'];
 
 const formats = {
 	name: { test: (value) => value.trim() !== '', example: 'Porthole' },
@@ -32,7 +32,9 @@ export function problems(text) {
 		else {
 			for (const [field, value] of Object.entries(settings)) {
 				if (!fields.includes(field)) found.push(`unknown field "${field}". The fields are ${fields.join(', ')}`);
-				else if (typeof value !== 'string' || !formats[field].test(value)) found.push(`"${field}" should look like "${formats[field].example}"`);
+				else if (field === 'badge') {
+					if (!isObject(value)) found.push('"badge" should look like { "color": "orange" }');
+				} else if (typeof value !== 'string' || !formats[field].test(value)) found.push(`"${field}" should look like "${formats[field].example}"`);
 			}
 			if (!('name' in settings)) found.push('add its "name"');
 			if (!Object.keys(registries).some((source) => source in settings)) found.push(`add ${Object.keys(registries).map((source) => `"${source}"`).join(' or ')}`);

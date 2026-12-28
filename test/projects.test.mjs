@@ -31,3 +31,9 @@ test('lists everything that is wrong', () => {
 		assert.ok(found.some((message) => message.startsWith(text)), text);
 	assert.equal(found.length, 6);
 });
+
+test('leaves the options of the badge to Shields.io', () => {
+	const badge = (options) => messages({ a: { name: 'A', dockerHub: 'me/a', badge: options } });
+	assert.deepEqual(badge({ color: 'orange', anything: 'else' }), []);
+	for (const wrong of ['orange', null, []]) assert.equal(badge(wrong).length, 1);
+});

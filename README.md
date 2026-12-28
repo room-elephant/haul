@@ -49,10 +49,25 @@ The key names the badge: `pluck` becomes `pluck.svg`.
 | `dockerHub` | This, `ghcr` or both      | The image on Docker Hub, as `<owner>/<image>`.                              |
 | `ghcr`      | This, `dockerHub` or both | The address of the package's page on GitHub, without `https://github.com/`. |
 | `link`      | No                        | Where a click on the badge goes. Without it, the badge is just an image.    |
+| `badge`     | No                        | [How the badge looks](#change-the-badge).                                   |
 
 The last field has no comma after it. Haul checks the file before anything else, and lists what is wrong in the summary of the run.
 
 `link` only changes the code to copy, so a README that already has the badge needs the new code.
+
+### Change the badge
+
+`badge` takes any option of [Shields.io](https://shields.io/badges/static-badge), such as `color`, `labelColor`, `label`, `style`, `logo` and `logoColor`:
+
+```json
+"badge": {
+  "color": "orange",
+  "style": "flat-square",
+  "label": "downloads"
+}
+```
+
+Haul passes them on without checking them, so look at the badge on your page. Its address stays the same, so READMEs that already have it don't need new code.
 
 ## What it counts
 
