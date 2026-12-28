@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { chart } from './chart.mjs';
 import { registries, total } from './counts.mjs';
 
-const template = (file) => readFileSync(new URL(`page/${file}`, import.meta.url), 'utf8');
+const template = (file) => readFileSync(new URL(`templates/${file}`, import.meta.url), 'utf8');
 const pageTemplate = template('index.html');
 const projectTemplate = template('project.html');
 
