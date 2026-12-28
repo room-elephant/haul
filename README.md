@@ -8,20 +8,32 @@ Badges with the total image pulls of each project, adding up Docker Hub and the 
 
 Every 6 hours, a GitHub Action reads the counts, saves them in [`counts.json`](counts.json) and publishes one
 [Shields.io](https://shields.io) badge per project on GitHub Pages, at `https://haul.roomelephant.com/<project>.svg`.
+[haul.roomelephant.com](https://haul.roomelephant.com) lists them, with the count of each registry and the code to copy.
 
 If a count can't be read, the badge keeps the last one and the Action fails. GitHub has no API for its pull count, so it is
 read from the package's page. If that keeps failing, the page has probably changed: fix `ghcr` in [`lib.mjs`](lib.mjs).
 
 ## Add a project
 
-Add it to [`projects.json`](projects.json), with its image on Docker Hub, its package page on GitHub, or both.
+Add it to [`projects.json`](projects.json), with its image on Docker Hub, its package page on GitHub, or both:
+
+```json
+"porthole": {
+  "dockerHub": "roomelephant/porthole",
+  "ghcr": "room-elephant/porthole/pkgs/container/porthole",
+  "link": "https://roomelephant.com/projects/porthole/"
+}
+```
+
+`link` is where a click on the badge goes. Leave it out for just an image. It only changes the code to copy, so a README that
+already has the badge needs the new code.
 
 ## Use it for your own images
 
 1. Choose **Use this template** on GitHub and create a public repository.
 2. In **Settings → Pages**, choose **GitHub Actions** as the source.
 3. Replace the projects in [`projects.json`](projects.json) with yours. The push publishes the badges.
-4. Use them from `https://<you>.github.io/<repository>/<project>.svg`.
+4. Open `https://<you>.github.io/<repository>/` and copy the code of each badge.
 
 A copy doesn't get later changes to this repository.
 
@@ -29,7 +41,7 @@ A copy doesn't get later changes to this repository.
 
 ```bash
 node --test
-node update.mjs # Writes counts.json and the badges in site/.
+node update.mjs # Writes counts.json and the badges and page in site/.
 ```
 
 ## License

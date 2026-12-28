@@ -29,7 +29,11 @@ jobs:
         with:
           node-version: 24
       - run: node --test
+      - id: pages
+        uses: actions/configure-pages@v6
       - run: node update.mjs
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
       - name: Save the counts
         run: |
           git diff --quiet counts.json && exit 0

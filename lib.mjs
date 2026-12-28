@@ -32,7 +32,7 @@ export async function readCount(source, path, { attempts = 4, delay = 5000 } = {
 export async function readAll(projects, last, read = readCount) {
 	const counts = {};
 	const errors = [];
-	for (const [project, paths] of Object.entries(projects)) {
+	for (const [project, { link, ...paths }] of Object.entries(projects)) {
 		counts[project] = {};
 		for (const [source, path] of Object.entries(paths)) {
 			try {
