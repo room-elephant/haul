@@ -1,15 +1,18 @@
 {
   "elephlink": {
+    "name": "ElephLink",
     "dockerHub": "roomelephant/elephlink",
     "ghcr": "room-elephant/ElephLink/pkgs/container/elephlink",
     "link": "https://roomelephant.com/projects/elephlink/"
   },
   "pluck": {
+    "name": "Pluck",
     "dockerHub": "roomelephant/pluck",
     "ghcr": "room-elephant/pluck/pkgs/container/pluck",
     "link": "https://roomelephant.com/projects/pluck/"
   },
   "porthole": {
+    "name": "Porthole",
     "ghcr": "room-elephant/porthole/pkgs/container/porthole",
     "link": "https://github.com/room-elephant/porthole/pkgs/container/porthole"
   }

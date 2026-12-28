@@ -15,10 +15,11 @@ read from the package's page. If that keeps failing, the page has probably chang
 
 ## Add a project
 
-Add it to [`projects.json`](projects.json), with its image on Docker Hub, its package page on GitHub, or both:
+Add it to [`projects.json`](projects.json), with its name, and its image on Docker Hub, its package page on GitHub, or both:
 
 ```json
 "porthole": {
+  "name": "Porthole",
   "dockerHub": "roomelephant/porthole",
   "ghcr": "room-elephant/porthole/pkgs/container/porthole",
   "link": "https://roomelephant.com/projects/porthole/"
@@ -32,7 +33,8 @@ already has the badge needs the new code.
 
 1. Choose **Use this template** on GitHub and create a public repository.
 2. In **Settings → Pages**, choose **GitHub Actions** as the source.
-3. Replace the projects in [`projects.json`](projects.json) with yours. The push publishes the badges.
+3. Replace the projects in [`projects.json`](projects.json) with yours, and the icons in [`public/`](public).
+   The push publishes the badges.
 4. Open `https://<you>.github.io/<repository>/` and copy the code of each badge.
 
 A copy doesn't get later changes to this repository.

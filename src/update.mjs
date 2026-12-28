@@ -20,7 +20,7 @@ for (const [project, sources] of Object.entries(counts)) {
 	await writeFile(`site/${project}.svg`, await badge(sources));
 	console.log(project, total(sources), sources);
 }
-await writeFile('site/index.html', page(projects, history, process.env.BASE_URL ?? '.'));
+await writeFile('site/index.html', page(projects, history, { baseUrl: process.env.BASE_URL ?? '.', isCopy: process.env.IS_COPY === 'true' }));
 
 // The badges are still published with the last counts. The workflow fails at the end, so that somebody looks.
 for (const error of errors) console.log(`::error::${error}`);

@@ -40,11 +40,11 @@ export async function readCount(source, path, { attempts = 4, delay = 5000 } = {
 export async function readAll(projects, last, read = readCount) {
 	const counts = {};
 	const errors = [];
-	for (const [project, { link, ...paths }] of Object.entries(projects)) {
+	for (const [project, settings] of Object.entries(projects)) {
 		counts[project] = {};
-		for (const [source, path] of Object.entries(paths)) {
+		for (const source of Object.keys(registries).filter((source) => source in settings)) {
 			try {
-				counts[project][source] = await read(source, path);
+				counts[project][source] = await read(source, settings[source]);
 			} catch (error) {
 				errors.push(`${project} on ${source}: ${error.message}`);
 				const previous = last[project]?.[source];

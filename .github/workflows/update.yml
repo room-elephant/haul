@@ -42,6 +42,7 @@ jobs:
       - run: node src/update.mjs
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
+          IS_COPY: ${{ github.repository != 'room-elephant/haul' }}
       - name: Save the history
         run: |
           blob=$(git hash-object -w history.json)

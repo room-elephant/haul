@@ -12,8 +12,18 @@
 	<script src="script.js" defer></script>
 </head>
 <body>
-	<h1>Haul</h1>
-	<p>One badge per project, with its pulls from every registry added up.</p>
-	{{projects}}
+	<header>
+		<span class="wordmark">{{logo}}Haul</span>
+		<a href="https://github.com/room-elephant/haul">GitHub</a>
+	</header>
+	<main>
+		{{intro}}
+		<div class="heading">
+			<h2>Live counts</h2>
+			<span>{{updated}}</span>
+		</div>
+		{{projects}}
+	</main>
+	<footer>{{credit}}</footer>
 </body>
 </html>

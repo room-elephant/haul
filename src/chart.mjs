@@ -22,7 +22,7 @@ export function ticks(counts) {
 	}
 }
 
-const day = (date) =>
+export const day = (date) =>
 	new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 /** A line per source. The text and dots are HTML, so that they keep their size when the chart is resized. */

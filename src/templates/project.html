@@ -1,12 +1,15 @@
 <section>
-	<h2>{{project}} <img src="{{project}}.svg" alt="{{total}} Docker pulls" height="20"></h2>
-	<ul>
-		{{registries}}
-		<li><b>Total</b> <b>{{total}}</b></li>
-	</ul>
+	<div class="counts">
+		<h3>{{name}}</h3>
+		<p class="total"><strong>{{total}}</strong> pulls</p>
+		<ul>
+			{{registries}}
+		</ul>
+	</div>
 	{{chart}}
 	<div class="code">
+		<img src="{{badge}}" alt="{{total}} Docker pulls" height="20">
 		<pre><code>{{snippet}}</code></pre>
-		<button type="button" aria-label="Copy the code for {{project}}">Copy</button>
+		<button type="button" aria-label="Copy the code for {{name}}">Copy</button>
 	</div>
 </section>
