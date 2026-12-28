@@ -46,9 +46,9 @@ figure img { display: block; max-width: 100%; margin-left: auto; }
 .heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); }
 .heading span { color: var(--muted); font-size: 14px; }
 .projects { display: grid; gap: 12px; margin-top: 16px; }
-section { display: grid; grid-template-columns: 150px 200px 1fr 160px; align-items: center; gap: 40px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 8px; }
+section { display: grid; grid-template-columns: 180px 200px 1fr 160px; align-items: center; gap: 40px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 8px; }
 h3 { font-size: 20px; font-weight: 600; }
-.total { margin-top: 4px; color: var(--muted); }
+.total { margin-top: 4px; white-space: nowrap; color: var(--muted); }
 .total strong { font-size: 34px; font-weight: 700; }
 li { display: flex; align-items: center; font-size: 15px; }
 li::before, .tip p::before { content: ''; align-self: center; width: 16px; height: 2px; margin-right: 10px; background: var(--series); }

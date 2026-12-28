@@ -36,7 +36,7 @@ export async function readCount(source, path, { attempts = 4, delay = 5000 } = {
 	}
 }
 
-/** Reads every count. One that can't be read keeps its last value and is reported in `errors`. */
+/** Reads every count. One that can't be read keeps its last value, or is left out if it never had one, and is reported in `errors`. */
 export async function readAll(projects, last, read = readCount) {
 	const counts = {};
 	const errors = [];
@@ -46,13 +46,14 @@ export async function readAll(projects, last, read = readCount) {
 			try {
 				counts[project][source] = await read(source, settings[source]);
 			} catch (error) {
-				errors.push(`${project} on ${source}: ${error.message}`);
 				const previous = last[project]?.[source];
-				if (previous === undefined) throw new Error(`${errors.at(-1)}, and there is no earlier count`);
-				counts[project][source] = previous;
+				if (previous !== undefined) counts[project][source] = previous;
+				errors.push(`${project} on ${source}: ${error.message}${previous === undefined ? '. Is it right in projects.json?' : ''}`);
 			}
 		}
 	}
+	for (const project in counts) if (!Object.keys(counts[project]).length) delete counts[project];
+	if (!Object.keys(counts).length) throw new Error(`No count could be read. ${errors.join('; ')}`);
 	return { counts, errors };
 }
 

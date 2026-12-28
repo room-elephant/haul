@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { chart, day } from './chart.mjs';
 import { registries, total } from './counts.mjs';
+import { number } from './format.mjs';
 
 const template = (file) => readFileSync(new URL(`templates/${file}`, import.meta.url), 'utf8');
 const pageTemplate = template('index.html');
@@ -16,8 +17,6 @@ export const fill = (html, values) =>
 
 const escape = (text) =>
 	text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
-
-const number = (count) => count.toLocaleString('en');
 
 /** The Markdown of a badge. Without a link, it is just the image. */
 export function snippet(project, link, baseUrl) {

@@ -10,7 +10,7 @@ Every 6 hours, a GitHub Action reads the counts, saves them by day in the `histo
 [Shields.io](https://shields.io) badge per project on GitHub Pages, at `https://haul.roomelephant.com/<project>.svg`.
 [haul.roomelephant.com](https://haul.roomelephant.com) lists them, with the count of each registry, a graph over time and the code to copy.
 
-If a count can't be read, the badge keeps the last one and the Action fails. GitHub has no API for its pull count, so it is
+If a count can't be read, the badge keeps the last one, or leaves it out if it's new, and the Action fails at the end. GitHub has no API for its pull count, so it is
 read from the package's page. If that keeps failing, the page has probably changed: fix `ghcr` in [`src/counts.mjs`](src/counts.mjs).
 
 ## Add a project
@@ -35,8 +35,9 @@ already has the badge needs the new code.
 2. In **Settings → Pages**, under **Source**, change **Deploy from a branch** to **GitHub Actions**. It saves by itself.
 
    The **Actions** tab already shows a failed run. That's expected: it started when you created the repository, before Pages
-   was on. There's no need to run it again.
-3. Replace the projects in [`projects.json`](projects.json) with yours and commit. This starts the run that publishes the badges.
+   was on. Open it and choose **Re-run jobs → Re-run all jobs**. If it fails again, wait a minute and retry. When it passes,
+   your page is up, with the example projects.
+3. Replace the projects in [`projects.json`](projects.json) with yours and commit. This starts a run that publishes your badges.
 4. Open `https://<you>.github.io/<repository>/` and copy the code of each badge.
 5. Replace the icons in [`public/`](public) with yours, if you want.
 

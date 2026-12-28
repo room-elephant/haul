@@ -1,3 +1,5 @@
+import { number } from './format.mjs';
+
 /** The dates and counts of a project's sources, in the order of `sources`. */
 export function series(history, project, sources) {
 	return sources.map((source) => ({
@@ -34,7 +36,7 @@ export function chart(history, project, sources) {
 	const x = (date) => (end === start ? 100 : ((Date.parse(date) - start) / (end - start)) * 100).toFixed(2);
 	const y = (count) => (100 - ((count - scale[0]) / (scale.at(-1) - scale[0])) * 100).toFixed(2);
 
-	const grid = scale.map((tick) => `<i style="top:${y(tick)}%"><span>${tick.toLocaleString('en')}</span></i>`);
+	const grid = scale.map((tick) => `<i style="top:${y(tick)}%"><span>${number(tick)}</span></i>`);
 	const paths = lines.map(
 		({ source, points }) =>
 			`<polyline class="${source}" points="${points.map(({ date, count }) => `${x(date)},${y(count)}`).join(' ')}"/>`,

@@ -1,9 +1,6 @@
 import { registries, total } from './counts.mjs';
 import { download } from './download.mjs';
-
-/** 1161 becomes "1.2k", as in the Shields.io badges. */
-export const short = (count) =>
-	new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count).replace('K', 'k');
+import { short } from './format.mjs';
 
 /** The registries of a project, such as "docker/ghcr pulls". */
 export const label = (counts) =>

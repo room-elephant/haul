@@ -20,7 +20,18 @@ test('keeps the last count of a source that fails', async () => {
 	const { counts, errors } = await readAll({ a: { dockerHub: 'x', ghcr: 'y' } }, { a: { dockerHub: 10, ghcr: 5 } }, read);
 	assert.deepEqual(counts, { a: { dockerHub: 12, ghcr: 5 } });
 	assert.deepEqual(errors, ['a on ghcr: HTTP 429']);
-	await assert.rejects(readAll({ a: { ghcr: 'y' } }, {}, read));
+});
+
+test('leaves out a new count that fails, and publishes the rest', async () => {
+	const read = async (source, path) => {
+		if (path === 'typo') throw new Error('HTTP 404');
+		return 12;
+	};
+	const projects = { a: { dockerHub: 'x' }, b: { ghcr: 'typo' }, c: { dockerHub: 'x', ghcr: 'typo' } };
+	const { counts, errors } = await readAll(projects, {}, read);
+	assert.deepEqual(counts, { a: { dockerHub: 12 }, c: { dockerHub: 12 } });
+	assert.equal(errors.length, 2);
+	await assert.rejects(readAll({ b: { ghcr: 'typo' } }, {}, read), /No count could be read/);
 });
 
 test('adds the counts', () => {
