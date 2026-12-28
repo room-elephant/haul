@@ -7,8 +7,6 @@ for (const chart of document.querySelectorAll('.chart')) {
 		current = Math.max(0, Math.min(days.length - 1, index));
 		const { x, day, counts } = days[current];
 		cursor.style.left = x + '%';
-		tip.style.left = x > 50 ? 'auto' : 'calc(' + x + '% + .75rem)';
-		tip.style.right = x > 50 ? 'calc(' + (100 - x) + '% + .75rem)' : 'auto';
 		tip.replaceChildren(day, ...Object.entries(counts).map(([source, count]) => {
 			const [row, value] = [document.createElement('p'), document.createElement('strong')];
 			row.className = source;
@@ -17,6 +15,10 @@ for (const chart of document.querySelectorAll('.chart')) {
 			return row;
 		}));
 		cursor.hidden = tip.hidden = false;
+		// Beside the cursor, on the side with more room, and never outside the card.
+		const at = (x / 100) * plot.clientWidth;
+		const left = x > 50 ? at - tip.offsetWidth - 12 : at + 12;
+		tip.style.left = Math.max(-46, Math.min(left, plot.clientWidth - tip.offsetWidth)) + 'px';
 	};
 	const hide = () => (cursor.hidden = tip.hidden = true);
 	const point = ({ clientX }) => {
@@ -40,6 +42,6 @@ for (const button of document.querySelectorAll('button')) {
 	button.addEventListener('click', async () => {
 		await navigator.clipboard.writeText(button.previousElementSibling.textContent);
 		button.textContent = 'Copied';
-		setTimeout(() => (button.textContent = 'Copy'), 2000);
+		setTimeout(() => (button.textContent = 'Copy code'), 2000);
 	});
 }
