@@ -16,6 +16,15 @@ read from the package's page. If that keeps failing, the page has probably chang
 
 Add it to [`projects.json`](projects.json), with its image on Docker Hub, its package page on GitHub, or both.
 
+## Use it for your own images
+
+1. Choose **Use this template** on GitHub and create a public repository.
+2. In **Settings → Pages**, choose **GitHub Actions** as the source.
+3. Replace the projects in [`projects.json`](projects.json) with yours. The push publishes the badges.
+4. Use them from `https://<you>.github.io/<repository>/<project>.svg`.
+
+A copy doesn't get later changes to this repository.
+
 ## Try it locally
 
 ```bash
