@@ -11,6 +11,6 @@
   },
   "porthole": {
     "ghcr": "room-elephant/porthole/pkgs/container/porthole",
-    "link": "https://roomelephant.com/projects/porthole/"
+    "link": "https://github.com/room-elephant/porthole/pkgs/container/porthole"
   }
 }

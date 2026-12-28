@@ -64,9 +64,12 @@ export const short = (count) =>
 export const label = (counts) =>
 	`${Object.keys(counts).map((source) => registries[source].label).join('/')} pulls`;
 
+/** GitHub's logo is only for projects that aren't on Docker Hub. */
+export const logo = (counts) => ('dockerHub' in counts ? 'docker' : 'github');
+
 export async function badge(counts) {
 	const count = short(total(counts));
-	const svg = await download(`https://img.shields.io/badge/${encodeURIComponent(label(counts))}-${count}-blue?logo=docker`);
+	const svg = await download(`https://img.shields.io/badge/${encodeURIComponent(label(counts))}-${count}-blue?logo=${logo(counts)}`);
 	if (!svg.startsWith('<svg') || !svg.includes(label(counts)) || !svg.includes(count)) throw new Error('Shields.io did not return the badge');
 	return svg;
 }
