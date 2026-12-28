@@ -18,6 +18,7 @@ await writeFile('history.json', `{\n${days.join(',\n')}\n}\n`);
 await cp('public', 'site', { recursive: true });
 for (const [project, sources] of Object.entries(counts)) {
 	await writeFile(`site/${project}.svg`, await badge(sources, projects[project].badge));
+	await writeFile(`site/${project}.json`, `${JSON.stringify({ total: total(sources), ...sources })}\n`);
 	console.log(project, total(sources), sources);
 }
 await writeFile('site/index.html', page(projects, history, { baseUrl: process.env.BASE_URL ?? '.', isCopy: process.env.IS_COPY === 'true' }));
