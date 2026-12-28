@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { badge } from './badge.mjs';
 import { readAll, total } from './counts.mjs';
 import { page } from './page.mjs';
@@ -21,6 +21,7 @@ for (const [project, sources] of Object.entries(counts)) {
 	console.log(project, total(sources), sources);
 }
 await writeFile('site/index.html', page(projects, history, process.env.BASE_URL ?? '.'));
+for (const file of ['style.css', 'script.js']) await copyFile(`src/page/${file}`, `site/${file}`);
 
 // The badges are still published with the last counts. The workflow fails at the end, so that somebody looks.
 for (const error of errors) console.log(`::error::${error}`);
