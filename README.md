@@ -69,13 +69,23 @@ The last field has no comma after it. Haul checks the file before anything else,
 
 Haul passes them on without checking them, so look at the badge on your page. Its address stays the same, so READMEs that already have it don't need new code.
 
+## Get the numbers
+
+Next to each badge there is a JSON file with the exact counts, such as [`pluck.json`](https://haul.roomelephant.com/pluck.json):
+
+```json
+{"total":1115,"dockerHub":1008,"ghcr":107}
+```
+
+It only has the registries that the project is on, and is updated together with the badge.
+
 ## What it counts
 
 Every pull of every version since the image was first published. That includes updates and automated pulls, so it says how often the image was pulled, not how many people use it.
 
 ## How it works
 
-Every 6 hours, a GitHub Action reads the counts, saves them by day in the `history` branch, and publishes the page and one [Shields.io](https://shields.io) badge per project on GitHub Pages.
+Every 6 hours, a GitHub Action reads the counts, saves them by day in the `history` branch, and publishes the page, and one [Shields.io](https://shields.io) badge and JSON file per project, on GitHub Pages.
 
 If a count can't be read, the badge keeps the last one, or leaves it out if it's new. Everything else is published, and the run fails at the end, so that you notice.
 
@@ -89,7 +99,7 @@ You need Node.js 24. There is nothing to install.
 node src/check.mjs # Checks projects.json.
 node --test
 git show origin/history:history.json > history.json # Optional: to start from the saved history.
-node src/update.mjs # Writes history.json, and the badges and page in site/.
+node src/update.mjs # Writes history.json, and the badges, JSON files and page in site/.
 ```
 
 ## License
