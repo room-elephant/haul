@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Check projects.json
+        run: node src/check.mjs
       - run: node --test
       - name: Get the history
         run: |

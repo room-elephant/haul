@@ -26,8 +26,10 @@ Add it to [`projects.json`](projects.json), with its name, and its image on Dock
 }
 ```
 
-`link` is where a click on the badge goes. Leave it out for just an image. It only changes the code to copy, so a README that
-already has the badge needs the new code.
+`link` is where a click on the badge goes. Leave it out for just an image, and mind the comma: the last field has none. It
+only changes the code to copy, so a README that already has the badge needs the new code.
+
+The Action checks the file before anything else, and lists what is wrong in the summary of the run.
 
 ## Use it for your own images
 
@@ -46,6 +48,7 @@ A copy doesn't get later changes to this repository.
 ## Try it locally
 
 ```bash
+node src/check.mjs # Checks projects.json.
 node --test
 git show origin/history:history.json > history.json # Optional: to start from the saved history.
 node src/update.mjs # Writes history.json, and the badges and page in site/.
