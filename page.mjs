@@ -1,4 +1,4 @@
-import { chart, day } from './chart.mjs';
+import { chart } from './chart.mjs';
 import { total } from './lib.mjs';
 
 const registries = {
@@ -17,18 +17,6 @@ export function snippet(project, link, baseUrl) {
 	return link ? `[${image}](${link})` : image;
 }
 
-function table(history, project, sources) {
-	const rows = Object.entries(history)
-		.filter(([, counts]) => counts[project])
-		.reverse()
-		.map(([date, { [project]: counts }]) => {
-			const cells = sources.map((source) => `<td>${counts[source] === undefined ? '–' : number(counts[source])}</td>`);
-			return `<tr><th scope="row">${day(date)}</th>${cells.join('')}</tr>`;
-		});
-	const heads = sources.map((source) => `<th scope="col">${registries[source].name}</th>`);
-	return `<details><summary>Daily counts</summary><div><table><thead><tr><th scope="col">Day</th>${heads.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div></details>`;
-}
-
 /** The page that lists the badges, with the counts, how they changed and the code to copy. */
 export function page(projects, history, baseUrl) {
 	const sections = Object.entries(Object.values(history).at(-1)).map(([project, sources]) => {
@@ -43,7 +31,6 @@ export function page(projects, history, baseUrl) {
 		<li><b>Total</b> <b>${number(total(sources))}</b></li>
 	</ul>
 	${chart(history, project, Object.keys(sources))}
-	${table(history, project, Object.keys(sources))}
 	<div class="code"><pre><code>${escape(snippet(project, projects[project].link, baseUrl))}</code></pre><button type="button" aria-label="Copy the code for ${escape(project)}">Copy</button></div>
 </section>`;
 	});
@@ -68,7 +55,7 @@ export function page(projects, history, baseUrl) {
 	li { display: flex; max-width: 16rem; }
 	li[class]::before, .tip p::before { content: ''; align-self: center; width: 1rem; height: 2px; margin-right: .5rem; background: var(--series); }
 	li span, li b + b { margin-left: auto; }
-	.chart { margin: 1.25rem 0 .5rem; }
+	.chart { margin: 1.25rem 0; }
 	.plot { position: relative; height: 9rem; margin: .5rem .5rem 0 3.25rem; touch-action: pan-y; }
 	.plot i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
 	.plot i span { position: absolute; right: calc(100% + .75rem); transform: translateY(-50%); font-style: normal; }
@@ -82,13 +69,6 @@ export function page(projects, history, baseUrl) {
 	.tip strong { color: light-dark(#1d232b, #e6e9ed); }
 	.dates { display: flex; justify-content: space-between; margin: .5rem .5rem 0 3.25rem; }
 	.dates span:only-child { margin-left: auto; }
-	details { margin-bottom: 1rem; font-size: .875rem; }
-	summary { width: fit-content; color: var(--muted); cursor: pointer; }
-	details div { max-height: 15rem; overflow: auto; }
-	table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
-	th, td { padding: .2rem 1.5rem .2rem 0; font-weight: normal; text-align: right; }
-	th:first-child { text-align: left; }
-	thead th { color: var(--muted); }
 	a { color: inherit; text-underline-offset: .2em; }
 	.code { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: .5rem; background: var(--soft); overflow: hidden; }
 	pre { flex: 1; min-width: 0; margin: 0; padding: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
