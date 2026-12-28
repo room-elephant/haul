@@ -45,22 +45,21 @@ figure img { display: block; max-width: 100%; margin-left: auto; }
 /* Projects */
 .heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); }
 .heading span { color: var(--muted); font-size: 14px; }
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; }
+.projects { display: grid; gap: 12px; margin-top: 16px; }
+section { display: grid; grid-template-columns: 150px 200px 1fr 160px; align-items: center; gap: 40px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 8px; }
 h3 { font-size: 20px; font-weight: 600; }
-.total { margin: 4px 0 8px; color: var(--muted); }
+.total { margin-top: 4px; color: var(--muted); }
 .total strong { font-size: 34px; font-weight: 700; }
 li { display: flex; align-items: center; font-size: 15px; }
 li::before, .tip p::before { content: ''; align-self: center; width: 16px; height: 2px; margin-right: 10px; background: var(--series); }
 li span { margin-left: auto; color: var(--ink); }
-.code { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.code { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 pre { display: none; } /* What the button copies. */
 button { padding: 5px 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); font: 600 13px/1.4 Inter, system-ui, sans-serif; cursor: pointer; }
 button:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Graphs */
-.chart { margin-top: auto; }
-.plot { position: relative; height: 112px; margin: 6px 6px 0 46px; touch-action: pan-y; }
+.plot { position: relative; height: 68px; margin: 6px 6px 0 46px; touch-action: pan-y; }
 .plot i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
 .plot i span { position: absolute; right: calc(100% + 10px); transform: translateY(-50%); font-style: normal; }
 .plot i span, .dates { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
@@ -78,4 +77,9 @@ polyline { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: 
 	body { padding: 0 20px; }
 	.hero { grid-template-columns: 1fr; gap: 24px; }
 	h1 { font-size: 34px; }
+}
+@media (max-width: 960px) {
+	section { grid-template-columns: 1fr; gap: 14px; padding: 18px 20px; }
+	.plot { height: 112px; }
+	.code { flex-direction: row; justify-content: space-between; align-items: center; }
 }
