@@ -36,10 +36,10 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
       - name: Save the counts
         run: |
-          git diff --quiet counts.json && exit 0
+          git diff --quiet history.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update the counts' counts.json
+          git commit -m 'Update the counts' history.json
           git push
       - uses: actions/upload-pages-artifact@v5
         with:
