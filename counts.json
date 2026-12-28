@@ -1,0 +1,13 @@
+{
+  "elephlink": {
+    "dockerHub": 1054,
+    "ghcr": 29
+  },
+  "pluck": {
+    "dockerHub": 1008,
+    "ghcr": 107
+  },
+  "porthole": {
+    "ghcr": 2496
+  }
+}
