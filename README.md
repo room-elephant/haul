@@ -32,10 +32,13 @@ already has the badge needs the new code.
 ## Use it for your own images
 
 1. Choose **Use this template** on GitHub and create a public repository.
-2. In **Settings → Pages**, choose **GitHub Actions** as the source.
-3. Replace the projects in [`projects.json`](projects.json) with yours, and the icons in [`public/`](public).
-   The push publishes the badges.
+2. In **Settings → Pages**, under **Source**, change **Deploy from a branch** to **GitHub Actions**. It saves by itself.
+
+   The **Actions** tab already shows a failed run. That's expected: it started when you created the repository, before Pages
+   was on. There's no need to run it again.
+3. Replace the projects in [`projects.json`](projects.json) with yours and commit. This starts the run that publishes the badges.
 4. Open `https://<you>.github.io/<repository>/` and copy the code of each badge.
+5. Replace the icons in [`public/`](public) with yours, if you want.
 
 A copy doesn't get later changes to this repository.
 
