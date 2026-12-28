@@ -1,0 +1,31 @@
+name: Test sources
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: Read both sources three times
+        run: |
+          for try in 1 2 3; do
+            for name in elephlink pluck; do
+              code=$(curl -s -m 20 -o out -w '%{http_code}' "https://hub.docker.com/v2/repositories/roomelephant/$name/" || true)
+              echo "RESULT hub/$name $code $(grep -oE '"pull_count":[0-9]+' out | cut -d: -f2)"
+            done
+            for path in ElephLink/pkgs/container/elephlink pluck/pkgs/container/pluck porthole/pkgs/container/porthole; do
+              code=$(curl -sL -m 20 -o out -w '%{http_code}' "https://github.com/room-elephant/$path" || true)
+              echo "RESULT ghcr/${path##*/} $code $(grep -A1 'Total downloads' out | grep -oE 'title="[0-9,]+"' | tr -dc '0-9')"
+            done
+            sleep 5
+          done
