@@ -33,5 +33,5 @@
   "2026-12-30": {"elephlink":{"dockerHub":1056,"ghcr":29},"pluck":{"dockerHub":1008,"ghcr":107},"porthole":{"ghcr":2558}},
   "2026-12-31": {"elephlink":{"dockerHub":1058,"ghcr":29},"pluck":{"dockerHub":1018,"ghcr":107},"porthole":{"ghcr":2564}},
   "2027-01-01": {"elephlink":{"dockerHub":1058,"ghcr":29},"pluck":{"dockerHub":1018,"ghcr":107},"porthole":{"ghcr":2595}},
-  "2027-01-02": {"elephlink":{"dockerHub":1058,"ghcr":29},"pluck":{"dockerHub":1018,"ghcr":107},"porthole":{"ghcr":2622}}
+  "2027-01-02": {"elephlink":{"dockerHub":1058,"ghcr":29},"pluck":{"dockerHub":1027,"ghcr":107},"porthole":{"ghcr":2633}}
 }
